@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Things I'll Never Forget</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Cormorant Garamond',serif;
+background:#000;
+color:white;
+overflow-x:hidden;
+}
+
+section{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+text-align:center;
+position:relative;
+}
+
+.bg-stars{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+background:
+radial-gradient(circle at 20% 20%,rgba(255,255,255,.8) 1px,transparent 1px),
+radial-gradient(circle at 70% 30%,rgba(255,255,255,.7) 1px,transparent 1px),
+radial-gradient(circle at 40% 80%,rgba(255,255,255,.6) 1px,transparent 1px),
+radial-gradient(circle at 80% 70%,rgba(255,255,255,.8) 1px,transparent 1px);
+background-size:300px 300px;
+animation:starsMove 30s linear infinite;
+}
+
+@keyframes starsMove{
+from{transform:translateY(0);}
+to{transform:translateY(-300px);}
+}
+
+.text{
+max-width:800px;
+font-size:clamp(2rem,5vw,4rem);
+line-height:1.5;
+opacity:0;
+transform:translateY(50px);
+transition:1.2s ease;
+}
+
+.text.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.hero{
+flex-direction:column;
+}
+
+.hero h1{
+font-size:5rem;
+margin-bottom:20px;
+color:#ffd6d6;
+}
+
+.hero p{
+font-size:1.4rem;
+opacity:.8;
+}
+
+.memory{
+color:#f5f5f5;
+}
+
+.special{
+color:#ffd6d6;
+font-size:4rem;
+}
+
+.final{
+background:linear-gradient(to top,#120606,#000);
+flex-direction:column;
+}
+
+.heart{
+font-size:100px;
+animation:beat 1.5s infinite;
+margin-bottom:30px;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.letter{
+max-width:800px;
+font-size:1.7rem;
+line-height:2;
+color:#f8dede;
+}
+
+.signature{
+margin-top:40px;
+font-size:2rem;
+color:#ffb3b3;
+}
+
+button{
+margin-top:50px;
+padding:15px 40px;
+font-size:18px;
+background:transparent;
+border:1px solid #ff7b7b;
+color:white;
+cursor:pointer;
+transition:.4s;
+}
+
+button:hover{
+background:#ff7b7b;
+}
+
+.music{
+position:fixed;
+top:20px;
+right:20px;
+z-index:999;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-stars"></div>
+
+<section class="hero">
+<h1>Jayasri ❤️</h1>
+<p>Scroll slowly...</p>
+</section>
+
+<section>
+<div class="text">
+I'll never forget the day we met.
+</div>
+</section>
+
+<section>
+<div class="text">
+I'll never forget the first conversation that made me smile for hours.
+</div>
+</section>
+
+<section>
+<div class="text">
+I'll never forget your birthday...
+because it became one of my favorite days too.
+</div>
+</section>
+
+<section>
+<div class="text">
+I'll never forget the moments you stayed,
+even when things weren't easy.
+</div>
+</section>
+
+<section>
+<div class="text">
+I'll never forget your laugh,
+the one that could brighten even my worst day.
+</div>
+</section>
+
+<section>
+<div class="text">
+I'll never forget all the memories we created together.
+</div>
+</section>
+
+<section>
+<div class="text special">
+But there's one thing I wish I could forget...
+</div>
+</section>
+
+<section>
+<div class="text">
+The moment I hurt you.
+</div>
+</section>
+
+<section>
+<div class="text">
+Because that's the moment I became
+the person I never wanted to be.
+</div>
+</section>
+
+<section>
+<div class="text">
+I can't go back and change it.
+I can't erase the pain.
+</div>
+</section>
+
+<section>
+<div class="text">
+But I can learn.
+I can grow.
+I can become better.
+</div>
+</section>
+
+<section class="final">
+
+<div class="heart">❤️</div>
+
+<div class="letter">
+
+Jayasri,
+
+I'm not asking you to forget what happened.
+
+I'm not asking you to pretend everything is okay.
+
+I just want you to know that I truly understand the pain I caused.
+
+Every memory we created together means more to me than words can explain.
+
+If I could go back and change one moment,
+it would be the moment I hurt you.
+
+No matter what happens,
+you will always be someone special to me.
+
+Thank you for every smile,
+every memory,
+and every moment.
+
+</div>
+
+<div class="signature">
+With Love,<br>
+Lohith ❤️
+</div>
+
+<button onclick="showMessage()">
+One Last Message
+</button>
+
+</section>
+
+<script>
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+},{
+threshold:.3
+});
+
+document.querySelectorAll('.text').forEach(el=>{
+observer.observe(el);
+});
+
+function showMessage(){
+alert("No matter what happens, thank you for being part of my life. ❤️");
+}
+
+</script>
+
+</body>
+</html>
